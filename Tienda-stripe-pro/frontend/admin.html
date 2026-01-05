@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2>Panel Administrador</h2>
+<input type="password" id="password" placeholder="Contraseña">
+<button onclick="login()">Entrar</button>
+
+<p id="msg"></p>
+
+<script>
+function login() {
+    fetch("http://localhost:3000/admin-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: password.value })
+    })
+    .then(r => r.json())
+    .then(d => {
+        msg.innerText = d.success ? "Acceso concedido" : "Acceso denegado";
+    });
+}
+</script>
+
+</body>
+</html>
